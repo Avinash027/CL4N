@@ -1,0 +1,63 @@
+Practical 3: Sentiment Analysis on IMDB Dataset using LSTM/GRU
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to 'DL3_imdbdata(LSTM GRU).ipynb'.
+Step 3: Install dependencies:
+        pip install tensorflow keras numpy
+Step 4: Run all cells. The IMDB movie review dataset will be fetched from Keras datasets.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Text reviews from the IMDB website.
+- Pre-processed as sequences of integers (each integer represents a specific word).
+
+Sample Output:
+- Prediction: "Positive" or "Negative".
+- Sentiment Score: A probability value between 0 and 1 (where > 0.5 is Positive).
+- Accuracy and Loss metrics after training.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Recurrent Neural Networks (RNN) - LSTM & GRU.
+
+Text data is sequential. Standard neural networks treat words as independent, but in language, the order matters.
+- LSTM (Long Short-Term Memory): Uses a "memory cell" and three gates (Input, Forget, Output) to decide what information to keep or discard over long sequences, solving the vanishing gradient problem.
+- GRU (Gated Recurrent Unit): A simplified version of LSTM with only two gates (Reset and Update). It is faster to train but often provides similar performance.
+- Embedding Layer: Learns to represent words as dense vectors where similar words (e.g., "good" and "great") have similar vector values.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the Vanishing Gradient problem?
+A1: In long sequences, the gradients used to update weights become very small as they backpropagate, meaning the model stops learning. LSTMs solve this using their gating mechanism.
+
+Q2: What is Padding?
+A2: Neural networks require fixed-size inputs. Since movie reviews have different lengths, we use 'pad_sequences' to make them the same length by adding zeros at the beginning or end.
+
+Q3: Difference between LSTM and GRU?
+A3: LSTM has three gates and a separate cell state, while GRU has two gates and merges the cell state into the hidden state. GRU is computationally lighter.
+
+Q4: What is the role of the Sigmoid activation in the final layer?
+A4: Since this is a binary classification (Positive vs Negative), Sigmoid squashes the output to a range of [0, 1], representing the probability of the review being positive.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Loading and Padding Data
+from keras.preprocessing import sequence
+X_train = sequence.pad_sequences(X_train, maxlen=500)
+--- Explanation: Ensures all reviews are exactly 500 words long. Shorter reviews get zeros; longer ones are cut.
+
+Snippet 2: Embedding Layer
+model.add(Embedding(5000, 32, input_length=500))
+--- Explanation: Maps the 5,000 most frequent words into a 32-dimensional space where relationships between words are learned.
+
+Snippet 3: Adding LSTM Layer
+model.add(LSTM(100))
+--- Explanation: Adds an LSTM layer with 100 units to process the sequential text data and capture context.
+
+Snippet 4: Compilation
+model.compile(loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'])
+--- Explanation: Uses Binary Cross-entropy because we only have two classes (Pos/Neg).

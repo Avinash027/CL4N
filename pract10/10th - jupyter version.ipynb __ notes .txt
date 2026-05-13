@@ -1,0 +1,68 @@
+Practical 10: Exploratory Data Analysis (EDA) on Sales Data
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to '10th - jupyter version.ipynb'.
+Step 3: Ensure '10th excel.xlsx' is in the folder.
+Step 4: Run all cells to generate graphs.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Excel file with columns: Month, Television, Mobile Phones, Laptop, Total.
+
+Sample Output:
+- Line chart showing sales trends over time for different products.
+- Bar charts comparing total sales per month.
+- Pie charts showing the proportion of each product in total sales.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Exploratory Data Analysis (EDA).
+
+EDA is the process of analyzing datasets to summarize their main characteristics, often using visual methods. It helps to:
+- Identify trends (e.g., Sales increase in December).
+- Find outliers (e.g., Unusually low sales in a specific month).
+- Understand relationships between variables.
+- Prepare data for more advanced modeling.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the difference between Matplotlib and Seaborn?
+A1: Matplotlib is the basic library for 2D plotting. Seaborn is built on top of Matplotlib and provides a more high-level, aesthetic interface for statistical graphics.
+
+Q2: When do we use a Histogram?
+A2: When we want to see the distribution of a single continuous variable (e.g., The frequency of different sale amounts).
+
+Q3: What is the purpose of a Heatmap?
+A3: To visualize correlations between variables or densities of data in a matrix format.
+
+Q4: Why is EDA the first step in any Data Science project?
+A4: Because it allows the scientist to understand the data's "story," find errors, and decide which machine learning algorithms to use.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Importing Plotting Libraries
+import matplotlib.pyplot as plt
+import seaborn as sns
+--- Explanation: Imports tools to handle data (pandas) and draw graphs (matplotlib/seaborn).
+
+Snippet 2: Loading Data
+df = pd.read_excel('10th excel.xlsx')
+--- Explanation: Reads the Excel file into a DataFrame 'df'.
+
+Snippet 3: Plotting Sales Trend
+plt.figure(figsize=(10,6))
+plt.plot(df['Month'], df['Television'], label='TV')
+plt.plot(df['Month'], df['Mobile Phones'], label='Mobile')
+plt.title('Monthly Sales Trend')
+plt.legend()
+plt.show()
+--- Explanation: Creates a line plot comparing TV and Mobile sales over the months.
+
+Snippet 4: Bar Chart for Total Sales
+sns.barplot(x='Month', y='Total', data=df)
+plt.xticks(rotation=45)
+--- Explanation: Uses Seaborn to create a bar plot of total sales per month. Rotation makes labels readable.

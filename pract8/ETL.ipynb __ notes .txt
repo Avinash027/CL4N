@@ -1,0 +1,64 @@
+Practical 8: ETL (Extract, Transform, Load) Process on Superstore Dataset
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to 'ETL.ipynb'.
+Step 3: Ensure 'Superstore.csv' is in the same directory.
+Step 4: Run all cells. It will generate a 'Superstore_Cleaned.csv' file.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Raw 'Superstore.csv' file containing order details, customer info, sales, and profit.
+
+Sample Output:
+- Cleaned 'Superstore_Cleaned.csv' file.
+- Summary statistics (Mean sales, total profit by category).
+- Data visualizations showing regional performance.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Data Engineering - ETL Pipeline.
+
+- Extract: Collecting data from various sources (CSV, Excel, SQL databases). In this case, we read from a CSV.
+- Transform: Cleaning and processing the data. This includes:
+    - Handling missing values (imputation or removal).
+    - Removing duplicates.
+    - Standardizing formats (e.g., converting dates).
+    - Feature Engineering (creating new columns like 'Profit Margin').
+- Load: Exporting the cleaned data into a final destination (like a data warehouse or a new CSV file) for analysis.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the most important step in ETL?
+A1: Transformation, because it ensures the data is accurate, consistent, and ready for analysis. "Garbage in, garbage out."
+
+Q2: How do you handle Null values in Pandas?
+A2: Using `df.dropna()` to remove them or `df.fillna()` to replace them with mean, median, or a specific value.
+
+Q3: What is the difference between a Data Warehouse and a Data Lake?
+A3: A Data Warehouse stores structured data that has already been processed. A Data Lake stores raw, unstructured data in its original format.
+
+Q4: Why is 'Standardization' important?
+A4: It ensures that similar data across different sources follows the same rules (e.g., all dates are YYYY-MM-DD), making merging and comparison possible.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Extraction
+df = pd.read_csv('Superstore.csv')
+--- Explanation: Loads the raw data into memory for processing.
+
+Snippet 2: Checking for Missing Data
+df.isnull().sum()
+--- Explanation: Identifies which columns have missing information that needs to be addressed.
+
+Snippet 3: Transformation (Cleaning)
+df['Order Date'] = pd.to_datetime(df['Order Date'])
+df.drop_duplicates(inplace=True)
+--- Explanation: Converts the 'Order Date' column to a proper datetime format and removes any repeating rows.
+
+Snippet 4: Loading (Saving)
+df.to_csv('Superstore_Cleaned.csv', index=False)
+--- Explanation: Saves the processed data to a new file without the index column.

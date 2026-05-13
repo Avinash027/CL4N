@@ -1,0 +1,56 @@
+Practical 4: Image Classification on MNIST using Deep Learning
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to 'DL-4 _MNIST- IMAGE CLASS.ipynb'.
+Step 3: Ensure Keras/TensorFlow are installed.
+Step 4: Run the cells to load data, build the model, and train it.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- 28x28 grayscale images of handwritten digits.
+
+Sample Output:
+- Model summary showing layers (Dense, Dropout).
+- Final test accuracy.
+- Visual display of original images vs predicted labels.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Feed-Forward Neural Networks (Artificial Neural Networks - ANN).
+
+Unlike CNN, a simple ANN flattens the image into a 1D vector of 784 values (28x28). It then passes this through several "Dense" or hidden layers.
+- Input Layer: Takes 784 pixel values.
+- Hidden Layers: Apply weights and biases + activation (Relu) to extract features.
+- Output Layer: Uses Softmax to output 10 probabilities for digits 0-9.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the input shape for MNIST in an ANN?
+A1: (784,) since the 28x28 image is flattened.
+
+Q2: Why do we normalize pixel values?
+A2: It helps the gradient descent algorithm converge faster.
+
+Q3: What is "Overfitting"?
+A3: When a model performs great on training data but poorly on test data. Using Dropout or early stopping helps prevent this.
+
+Q4: What is an Optimizer?
+A4: An algorithm (like Adam or SGD) that adjusts the weights of the neural network to minimize the loss function.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Flattening
+model.add(Flatten(input_shape=(28, 28)))
+--- Explanation: Converts the 2D image matrix into a 1D array so the Dense layer can process it.
+
+Snippet 2: Dense Layer
+model.add(Dense(512, activation='relu'))
+--- Explanation: A fully connected layer with 512 neurons to learn complex relationships in the data.
+
+Snippet 3: Softmax Output
+model.add(Dense(10, activation='softmax'))
+--- Explanation: The final layer with 10 units (one for each digit) providing the probability of each class.

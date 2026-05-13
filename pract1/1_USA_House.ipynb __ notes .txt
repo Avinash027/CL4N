@@ -1,0 +1,71 @@
+Practical 1: Linear Regression on USA Housing Dataset
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to '1_USA_House.ipynb'.
+Step 3: Ensure libraries (pandas, numpy, matplotlib, seaborn, sklearn) are installed:
+        pip install pandas numpy matplotlib seaborn scikit-learn
+Step 4: Run all cells. The dataset (USA_Housing.csv) should be in the same directory.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Dataset: USA_Housing.csv
+- Features: Avg. Area Income, Avg. Area House Age, Avg. Area Number of Rooms, Avg. Area Number of Bedrooms, Area Population.
+
+Sample Output:
+- Model Coefficients (Slopes for each feature).
+- Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE).
+- R-squared value (measure of how well the model fits).
+- Prediction Plot: A scatter plot comparing Actual vs. Predicted Prices.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Multiple Linear Regression.
+
+Linear Regression is a statistical method that models the relationship between a dependent variable (Price) and one or more independent variables (Income, House Age, etc.) by fitting a linear equation to observed data.
+The equation takes the form: y = β0 + β1x1 + β2x2 + ... + βnxn + ε
+Where:
+- y is the target (Price).
+- x are the features.
+- β are the coefficients (how much each feature affects price).
+- ε is the error term.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the goal of Linear Regression?
+A1: To find the best-fitting straight line (regression line) that minimizes the sum of squared errors between predicted and actual values.
+
+Q2: What is the significance of the R-squared value?
+A2: It ranges from 0 to 1 and indicates the proportion of variance in the dependent variable that is predictable from the independent variables. A higher value (closer to 1) indicates a better fit.
+
+Q3: What are MAE, MSE, and RMSE?
+A3: They are evaluation metrics. MAE is the average of absolute errors. MSE is the average of squared errors (punishes larger errors). RMSE is the square root of MSE, making it in the same units as the target variable.
+
+Q4: Why do we split the data into training and testing sets?
+A4: To evaluate the model's performance on unseen data and prevent overfitting.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Data Preprocessing
+X = df[['Avg. Area Income', 'Avg. Area House Age', 'Avg. Area Number of Rooms', 'Avg. Area Number of Bedrooms', 'Area Population']]
+y = df['Price']
+--- Explanation: Selects the independent variables (features) for X and the dependent variable (target) for y.
+
+Snippet 2: Train Test Split
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=101)
+--- Explanation: Randomly divides the data into 60% for training the model and 40% for testing its accuracy.
+
+Snippet 3: Creating and Training the Model
+from sklearn.linear_model import LinearRegression
+lm = LinearRegression()
+lm.fit(X_train, y_train)
+--- Explanation: Initializes the Linear Regression model and uses the training data to calculate the optimal coefficients (slopes).
+
+Snippet 4: Predictions and Evaluation
+predictions = lm.predict(X_test)
+plt.scatter(y_test, predictions)
+--- Explanation: Uses the trained model to predict prices for the test data and creates a scatter plot to visually check how close the predictions are to the actual values.

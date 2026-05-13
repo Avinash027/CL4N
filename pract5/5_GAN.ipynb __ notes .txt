@@ -1,0 +1,64 @@
+Practical 5: Generative Adversarial Networks (GAN) on Fashion MNIST
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to '5_GAN.ipynb'.
+Step 3: Run all cells. Note that GANs take time to train; a GPU is recommended.
+Step 4: Check the output cell or folder for generated images of clothing items.
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Random Noise (usually from a normal distribution).
+- Fashion MNIST dataset (training images of shoes, shirts, etc.).
+
+Sample Output:
+- Synthetic images that look like actual clothing items.
+- Training loss graphs for both the Generator and the Discriminator.
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Generative Adversarial Networks (GAN).
+
+GANs consist of two neural networks competing against each other:
+1. Generator: Learns to create fake data that looks real. It starts with random noise and tries to map it to an image.
+2. Discriminator: Learns to distinguish between real data (from the dataset) and fake data (from the generator).
+
+The two networks play a "minimax" game. The Generator tries to fool the Discriminator, while the Discriminator tries to get better at detecting fakes. Over time, the Generator produces highly realistic images.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is the loss function used in GANs?
+A1: Adversarial Loss (Binary Cross-entropy).
+
+Q2: What is "Mode Collapse"?
+A2: A common GAN problem where the Generator starts producing the same image over and over because it found one "safe" way to fool the Discriminator.
+
+Q3: Why is training GANs difficult?
+A3: It requires finding a balance between two competing networks. If one becomes too strong too early, the other won't learn properly.
+
+Q4: Name some applications of GANs.
+A4: Deepfakes, image-to-image translation (e.g., day to night), super-resolution, and generating synthetic data for medical research.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Generator Architecture
+def build_generator():
+    model = Sequential()
+    model.add(Dense(256, input_dim=noise_dim))
+    model.add(LeakyReLU(alpha=0.2))
+--- Explanation: Builds the generator network that takes noise as input and expands it into an image shape.
+
+Snippet 2: Discriminator Architecture
+def build_discriminator():
+    model = Sequential()
+    model.add(Flatten(input_shape=img_shape))
+    model.add(Dense(1, activation='sigmoid'))
+--- Explanation: Builds a binary classifier that outputs 1 for "real" and 0 for "fake".
+
+Snippet 3: Combined Model (The GAN)
+discriminator.trainable = False
+gan = Sequential([generator, discriminator])
+--- Explanation: Connects the generator and discriminator. When training the GAN, we freeze the discriminator so only the generator weights are updated to "fool" it.

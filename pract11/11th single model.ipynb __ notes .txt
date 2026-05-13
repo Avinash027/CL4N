@@ -1,0 +1,67 @@
+Practical 11: Supervised Classification on Iris Dataset
+
+1. How to execute the code:
+---------------------------
+Step 1: Open Jupyter Notebook.
+Step 2: Navigate to '11th single model.ipynb'.
+Step 3: Run the code to load the dataset and train the model (Logistic Regression, Decision Tree, or Random Forest).
+
+2. Sample Input and Output:
+---------------------------
+Sample Input:
+- Features: Sepal Length, Sepal Width, Petal Length, Petal Width.
+- Target: Species (Setosa, Versicolor, Virginica).
+
+Sample Output:
+- Accuracy Score (usually >95%).
+- Confusion Matrix (showing how many samples were correctly vs. incorrectly classified).
+- Classification Report (Precision, Recall, F1-score).
+
+3. Explanation of the concept used:
+-----------------------------------
+Concept: Supervised Machine Learning - Classification.
+
+Classification is a task where the model learns to assign labels to inputs based on training data.
+- Features: The input data used for prediction.
+- Label/Target: The categorical outcome we want to predict.
+- Training: The process where the model looks at features and targets to find a pattern.
+- Testing: Evaluating the model on new data to see if it generalized the pattern correctly.
+
+4. Viva Preparation (Questions & Answers):
+------------------------------------------
+Q1: What is a Confusion Matrix?
+A1: A table used to evaluate the performance of a classification model. It shows true positives, true negatives, false positives, and false negatives.
+
+Q2: What is Precision and Recall?
+A2: Precision is the percentage of positive identifications that were actually correct. Recall is the percentage of actual positives that were identified correctly.
+
+Q3: Difference between Supervised and Unsupervised learning?
+A3: Supervised learning uses labeled data (we know the target). Unsupervised learning looks for patterns in unlabeled data (we don't know the categories in advance).
+
+Q4: What is the F1-score?
+A4: The harmonic mean of precision and recall. It provides a single score to balance both metrics.
+
+5. Snippet-wise Code Explanation:
+---------------------------------
+
+Snippet 1: Label Encoding
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+df['species'] = le.fit_transform(df['species'])
+--- Explanation: Converts text labels (Setosa, etc.) into numbers (0, 1, 2) so the algorithm can understand them.
+
+Snippet 2: Data Splitting
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+--- Explanation: Splits the data into 70% for training and 30% for testing.
+
+Snippet 3: Model Training
+from sklearn.tree import DecisionTreeClassifier
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+--- Explanation: Trains a Decision Tree model to learn the logic for separating iris species.
+
+Snippet 4: Metrics Calculation
+from sklearn.metrics import classification_report
+print(classification_report(y_test, predictions))
+--- Explanation: Prints a detailed performance summary of the model.
